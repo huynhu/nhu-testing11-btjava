@@ -1,4 +1,5 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -32,6 +33,7 @@ public class Main {
             }
             System.out.println("Chuoi sau khi xoa nguyen am: " +  newString);
         }
+
         public static void BT3_TotalEvenNumbers(){
 /*  Tính Tổng Các Số Chẵn
     Mô tả: Viết một hàm tính tổng các số chẵn từ 0 đến một số nguyên dương n cho trước.
@@ -57,6 +59,72 @@ public class Main {
             System.out.println("Tong cac so chan tu 0 den " + n + "là :" + sum);
 
         }
+// Dem so tu trong chuoi
+        public static void BT_DemSoTuTrongChuoi(){
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Vui lòng nhập chuỗi: ");
+            String str = scanner.nextLine().trim();
+
+            if (str.isEmpty()){
+                System.out.println("Số từ trong chuỗi là: 0");
+                return;
+            }
+
+
+            int numOfWords = 0;
+            boolean isWord = false;
+            for (int i = 0; i <str.length(); i++){
+
+                if (Character.isWhitespace(str.charAt(i))) {
+                    isWord = false;
+                } else if (!isWord) {
+                    numOfWords++;
+                    isWord = true;
+                }
+            }
+            System.out.println("Số từ trong chuỗi là: " + (numOfWords));
+
+
+        }
+        public static void TinhThueThuNhap(){
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Nhập thu nhập hàng năm (triệu đồng): ");
+            double income = scanner.nextDouble();
+            double tax;
+
+            if (income <= 5) {
+                tax = income * 0.05;
+            } else if (income <= 10) {
+                tax = income * 0.10;
+            } else if (income <= 18) {
+                tax = income * 0.15;
+            } else if (income <= 32) {
+                tax = income * 0.20;
+            } else if (income <= 52) {
+                tax = income * 0.25;
+            } else if (income <= 80) {
+                tax = income * 0.30;
+            } else {
+                tax = income * 0.35;
+            }
+
+            System.out.println("So thue thu nhap phai tra la: " + tax + " triệu đồng");
+        }
+        public static void InChuCaiDau(){
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Nhập chuỗi của bạn: ");
+            String str = scanner.nextLine();
+            String[] words = str.split(" ");
+            ArrayList<String> listFirstWords = new ArrayList<>();
+            for(String word : words){
+                if(!word.isEmpty()){
+                    listFirstWords.add(word.substring(0,1).toUpperCase());
+                }
+
+            }
+            System.out.println("Chu cai dau cua moi tu la: " + String.join(", ", listFirstWords));
+        }
+
         public static void BT5_XoaKiTuTrung(){
 /*  Viết một hàm xóa các ký tự lặp lại trong chuỗi, chỉ giữ lại ký tự xuất hiện đầu tiên của mỗi loại.
     Yêu cầu:
@@ -119,11 +187,15 @@ public class Main {
         }
 
         public static void main(String[] args) {
-//        BT1_RemoveVowels();
-//        BT3_TotalEvenNumbers();
-//        BT5_XoaKiTuTrung();
-//        TinhTongTarget();
-//        LongestPalindromicSubString();
+        BT1_RemoveVowels();
+        BT3_TotalEvenNumbers();
+        BT5_XoaKiTuTrung();
+        TinhTongTarget();
+        LongestPalindromicSubString();
+            BT_DemSoTuTrongChuoi();
+            TinhThueThuNhap();
+            InChuCaiDau();
+
 
         }
     }
